@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💜 Pocket Hug – Refugio</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.min.css" rel="stylesheet">
+
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+  :root {
+      --primary-purple: #9c88ff;
+      --light-purple: #e6e0ff;
+      --soft-pink: #ffb3d9;
+      --golden: #ffd700;
+      --white-soft: #fef7ff;
+      --dark-purple: #6b4ce6;
+      --star-color: #ffd700;
+  }
+
+  /* Temas */
+  [data-theme="rose"] { --primary-purple:#ff6b9d;--light-purple:#ffe0ec;--soft-pink:#ffadd6;--golden:#ffcd3c;--white-soft:#fff0f7;--dark-purple:#d1477a;}
+  [data-theme="mint"] { --primary-purple:#6bcf7f;--light-purple:#e0f7e4;--soft-pink:#a8e6cf;--golden:#ffd93d;--white-soft:#f0fff4;--dark-purple:#4a9960;}
+  [data-theme="sunset"] { --primary-purple:#ff8a65;--light-purple:#ffe4dc;--soft-pink:#ffcc9c;--golden:#ffc107;--white-soft:#fff8f0;--dark-purple:#cc6952;}
+  [data-theme="ocean"] { --primary-purple:#4fc3f7;--light-purple:#e3f2fd;--soft-pink:#81d4fa;--golden:#ffeb3b;--white-soft:#f0f8ff;--dark-purple:#0277bd;}
+  [data-theme="lavender"] { --primary-purple:#b39ddb;--light-purple:#f3e5f5;--soft-pink:#ce93d8;--golden:#fff176;--white-soft:#faf6ff;--dark-purple:#7b1fa2;}
+  [data-theme="sakura"] { --primary-purple:#ff69b4;--light-purple:#fce4ec;--soft-pink:#f8bbd9;--golden:#ffb74d;--white-soft:#fff8e1;--dark-purple:#ad1457;}
+  [data-theme="galaxy"] { --primary-purple:#673ab7;--light-purple:#ede7f6;--soft-pink:#ba68c8;--golden:#ffeb3b;--white-soft:#f3e5f5;--dark-purple:#4527a0;}
+
+  /* Modo oscuro */
+  [data-dark="true"] { --white-soft:#1a1a2e;--light-purple:#16213e;--star-color:#fff;}
+  [data-dark="true"] body { background:linear-gradient(135deg,#0f0f23,#16213e);}
+  [data-dark="true"] .refugio-card { background:rgba(42,42,66,0.9);color:#e0e0e0;border:1px solid var(--primary-purple);}
+  [data-dark="true"] .custom-navbar { background:rgba(42,42,66,0.95);}
+  [data-dark="true"] .daily-message { color:var(--primary-purple);}
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Quicksand',sans-serif;min-height:100vh;overflow-x:hidden;background:linear-gradient(135deg,#fef7ff,#e6e0ff 80%);transition:all 0.3s;}
+
+  /* Fondo estrellas */
+  #star-bg{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.8;}
+
+  /* Navbar */
+  .custom-navbar{position:fixed;z-index:1100;width:100vw;top:0;left:0;height:60px;background:rgba(156,136,255,.97);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;}
+  .custom-navbar .nav{flex-direction:row;width:100%;justify-content:space-around;}
+  .custom-navbar .nav-link{color:white !important;font-weight:500;font-size:1.1rem;display:flex;align-items:center;gap:.5rem;}
+  .custom-navbar .nav-link.active{color:var(--golden) !important;}
+
+  /* Contenido */
+  .main-content{padding-top:90px;position:relative;z-index:2;}
+  .daily-message{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--dark-purple);margin-bottom:2rem;text-align:center;}
+
+  /* Cards */
+  .refugio-card{background:rgba(255,255,255,0.95);border-radius:20px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 8px 20px rgba(0,0,0,0.1);transition:transform 0.3s;text-align:center;}
+  .refugio-card:hover{transform:translateY(-5px);}
+  .refugio-text{font-size:1.2rem;font-weight:500;margin-bottom:1rem;color:var(--dark-purple);}
+
+  /* Música */
+  .music-player{text-align:center;margin:2rem 0;}
+  audio{width:100%;max-width:400px;}
+
+  /* Respiración guiada */
+  .breathing-circle{width:120px;height:120px;border-radius:50%;margin:0 auto;background:var(--primary-purple);opacity:.8;animation:pulse 4s infinite;}
+  @keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.3);}100%{transform:scale(1);}}
+
+  /* Hello Kitty */
+  .hello-kitty{position:fixed;bottom:20px;left:20px;width:42px;height:42px;z-index:1201;}
+  .hello-kitty img{width:100%;height:100%;}
+
+  /* Botón secreto */
+  .secret-heart-btn{position:fixed;bottom:20px;right:20px;z-index:1202;background:rgba(255,192,203,0.3);border:none;border-radius:50%;width:40px;height:40px;}
+  </style>
+</head>
+<body data-theme="lavender" data-dark="false">
+  <!-- Fondo -->
+  <canvas id="star-bg"></canvas>
+
+  <!-- Navbar -->
+  <nav class="custom-navbar">
+    <ul class="nav">
+      <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a></li>
+      <li class="nav-item"><a class="nav-link" href="uni.html"><i class="fa-solid fa-graduation-cap"></i><span>Modo Uni</span></a></li>
+      <li class="nav-item"><a class="nav-link" href="confianza.html"><i class="fa-solid fa-heart"></i><span>Confianza</span></a></li>
+      <li class="nav-item"><a class="nav-link active" href="refugio.html"><i class="fa-solid fa-dove"></i><span>Refugio</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Contenido -->
+  <main class="main-content">
+    <div class="container">
+      <h2 class="daily-message">🕊️ Bienvenida a tu Refugio</h2>
+
+      <!-- Frases de calma -->
+      <div class="refugio-card">
+        <div class="refugio-text">🌙 "Respira profundo, todo estará bien."</div>
+      </div>
+      <div class="refugio-card">
+        <div class="refugio-text">🍃 "Este es tu espacio seguro, donde puedes relajarte."</div>
+      </div>
+      <div class="refugio-card">
+        <div class="refugio-text">🌸 "Eres luz y paz, nunca lo olvides."</div>
+      </div>
+
+      <!-- Música relajante -->
+      <div class="refugio-card music-player">
+        <h5>🎶 Música para relajarte</h5>
+        <audio controls loop>
+          <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+          Tu navegador no soporta audio.
+        </audio>
+      </div>
+
+      <!-- Respiración guiada -->
+      <div class="refugio-card text-center">
+        <h5>🌬️ Ejercicio de Respiración</h5>
+        <p>Inhala... Exhala... sigue el ritmo del círculo.</p>
+        <div class="breathing-circle"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Botón modo oscuro -->
+  <button class="secret-heart-btn" id="darkModeToggle"><i class="fa-solid fa-moon"></i></button>
+
+  <!-- Hello Kitty -->
+  <div class="hello-kitty"><img src="https://i.imgur.com/UYq9q5y.png" alt="Hello Kitty"></div>
+
+  <!-- Scripts (JS lo mando en la segunda parte) -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.all.min.js"></script>
+
+<script>
+/* ============================
+   ⭐ FONDO DE ESTRELLAS
+============================ */
+const canvas = document.getElementById("star-bg");
+const ctx = canvas.getContext("2d");
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createStars() {
+  stars = [];
+  for (let i = 0; i < 100; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radius: Math.random() * 1.5,
+      speed: Math.random() * 0.3 + 0.1
+    });
+  }
+}
+createStars();
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--star-color");
+  stars.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+    ctx.fill();
+    star.y += star.speed;
+    if (star.y > canvas.height) star.y = 0;
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* ============================
+   🌙 MODO OSCURO
+============================ */
+const body = document.body;
+const darkToggle = document.getElementById("darkModeToggle");
+
+darkToggle.addEventListener("click", () => {
+  const isDark = body.getAttribute("data-dark") === "true";
+  body.setAttribute("data-dark", !isDark);
+  darkToggle.innerHTML = isDark
+    ? '<i class="fa-solid fa-moon"></i>'
+    : '<i class="fa-solid fa-sun"></i>';
+});
+</script>
+</body>
+</html>

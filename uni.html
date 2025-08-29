@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💜 Pocket Hug – Para Sofi con Amor</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.min.css" rel="stylesheet">
+
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+    :root {
+        --primary-purple: #9c88ff;
+        --light-purple: #e6e0ff;
+        --soft-pink: #ffb3d9;
+        --golden: #ffd700;
+        --white-soft: #fef7ff;
+        --dark-purple: #6b4ce6;
+        --vintage-border: #e2c9a0;
+        --vintage-shadow: #bfa77a;
+        --star-color: #ffd700;
+        --shooting-star: #ffd700;
+    }
+
+    /* Temas */
+    [data-theme="rose"] { --primary-purple: #ff6b9d; --light-purple: #ffe0ec; --soft-pink: #ffadd6; --golden: #ffcd3c; --white-soft: #fff0f7; --dark-purple: #d1477a;}
+    [data-theme="mint"] { --primary-purple: #6bcf7f; --light-purple: #e0f7e4; --soft-pink: #a8e6cf; --golden: #ffd93d; --white-soft: #f0fff4; --dark-purple: #4a9960;}
+    [data-theme="sunset"] { --primary-purple: #ff8a65; --light-purple: #ffe4dc; --soft-pink: #ffcc9c; --golden: #ffc107; --white-soft: #fff8f0; --dark-purple: #cc6952;}
+    [data-theme="ocean"] { --primary-purple: #4fc3f7; --light-purple: #e3f2fd; --soft-pink: #81d4fa; --golden: #ffeb3b; --white-soft: #f0f8ff; --dark-purple: #0277bd;}
+    [data-theme="lavender"] { --primary-purple: #b39ddb; --light-purple: #f3e5f5; --soft-pink: #ce93d8; --golden: #fff176; --white-soft: #faf6ff; --dark-purple: #7b1fa2;}
+    [data-theme="sakura"] { --primary-purple: #ff69b4; --light-purple: #fce4ec; --soft-pink: #f8bbd9; --golden: #ffb74d; --white-soft: #fff8e1; --dark-purple: #ad1457;}
+    [data-theme="galaxy"] { --primary-purple: #673ab7; --light-purple: #ede7f6; --soft-pink: #ba68c8; --golden: #ffeb3b; --white-soft: #f3e5f5; --dark-purple: #4527a0;}
+
+    /* Modo oscuro */
+    [data-dark="true"] { --white-soft: #1a1a2e; --light-purple: #16213e; --star-color: #fff; --shooting-star: #fff;}
+    [data-dark="true"] body { background: linear-gradient(135deg, #0f0f23, #16213e);}
+    [data-dark="true"] .uni-dashboard { background: rgba(42,42,66,0.95); color: white; border: 1px solid rgba(156,136,255,0.3);}
+    [data-dark="true"] .uni-tab { background: rgba(42,42,66,0.8); color: white; border-color: var(--primary-purple);}
+    [data-dark="true"] .uni-tab.active { background: var(--primary-purple); color: white;}
+    [data-dark="true"] .task-item, [data-dark="true"] .schedule-item, [data-dark="true"] .exam-item { 
+        background: rgba(42,42,66,0.9); color: #e0e0e0; border-color: var(--primary-purple);
+    }
+    [data-dark="true"] .grade-input, [data-dark="true"] .uni-input { background: rgba(42,42,66,0.8); color: white; border-color: var(--primary-purple);}
+    [data-dark="true"] .stats-card { background: rgba(42,42,66,0.9); color: white;}
+
+    * { margin: 0; padding: 0; box-sizing: border-box;}
+    body { font-family: 'Quicksand', sans-serif; min-height: 100vh; overflow-x: hidden; transition: all 0.3s ease; background: linear-gradient(135deg, #fef7ff, #e6e0ff 80%);}
+
+    /* Fondo estrellas */
+    #star-bg {
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0;
+        pointer-events: none; background: transparent; opacity: 0.8;
+    }
+
+    /* Navbar */
+    .custom-navbar {
+        position: fixed; z-index: 1100; width: 100vw; top: 0; left: 0; height: 60px;
+        background: rgba(156, 136, 255, 0.97); backdrop-filter: blur(10px);
+        display: flex; align-items: center; justify-content: center;
+    }
+    .custom-navbar .nav { flex-direction: row; width: 100%; justify-content: space-around;}
+    .custom-navbar .nav-link { color: white !important; font-weight: 500; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;}
+    .custom-navbar .nav-link.active { color: var(--golden) !important;}
+
+    /* Contenido */
+    .main-content { padding-top: 90px; position: relative; z-index: 2;}
+    .daily-message { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--dark-purple); margin-bottom: 2rem;}
+
+    /* Dashboard Uni */
+    .uni-dashboard {
+        background: rgba(255,255,255,0.95); border-radius: 25px; padding: 2rem;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1); backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2); margin-bottom: 2rem;
+    }
+    .uni-tabs { display: flex; gap: 10px; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;}
+    .uni-tab { border: 2px solid var(--primary-purple); border-radius: 15px; padding: 12px 20px; cursor: pointer; font-weight: 600; color: var(--dark-purple);}
+    .uni-tab.active { background: linear-gradient(135deg, var(--primary-purple), var(--soft-pink)); color: white;}
+
+    .section { display: none;}
+    .section.active { display: block;}
+
+    /* Items */
+    .task-item, .schedule-item, .exam-item {
+        background: rgba(255,255,255,0.9); border-radius: 15px; padding: 15px; margin: 10px 0;
+        border-left: 4px solid var(--primary-purple); box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .exam-item { background: linear-gradient(135deg, #fff8e1, #ffecb3); border-left-color: var(--golden);}
+    .exam-countdown { background: var(--golden); color: white; padding: 5px 10px; border-radius: 12px; font-size: 0.8rem; float: right;}
+
+    .grade-input { width: 80px; padding: 5px; border: 2px solid var(--light-purple); border-radius: 8px; text-align: center;}
+    .grade-average { font-size: 1.6rem; font-weight: bold; margin-top: 1rem; color: var(--dark-purple);}
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 20px;}
+    .stats-card { background: linear-gradient(135deg, rgba(255,255,255,0.95), var(--light-purple)); border-radius: 15px; padding: 20px; text-align: center;}
+    .stats-number { font-size: 2.2rem; font-weight: bold; color: var(--primary-purple);}
+
+    /* Botones */
+    .add-item-btn { background: linear-gradient(135deg, var(--primary-purple), var(--soft-pink)); border: none; color: white; padding: 10px 20px; border-radius: 25px; font-weight: 600; cursor: pointer;}
+    .add-item-btn:hover { transform: translateY(-2px);}
+
+    /* Hello Kitty */
+    .hello-kitty { position: fixed; bottom: 20px; left: 20px; width: 42px; height: 42px; z-index: 1201;}
+    .hello-kitty img { width: 100%; height: 100%;}
+
+    /* Botón secreto */
+    .secret-heart-btn { position: fixed; bottom: 20px; right: 20px; z-index: 1202; background: rgba(255, 192, 203, 0.3); border: none; border-radius: 50%; width: 40px; height: 40px;}
+    </style>
+</head>
+<body data-theme="lavender" data-dark="false">
+    <!-- Fondo -->
+    <canvas id="star-bg"></canvas>
+
+    <!-- Navbar -->
+    <nav class="custom-navbar">
+        <ul class="nav">
+            <li class="nav-item">
+                <a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="uni.html"><i class="fa-solid fa-graduation-cap"></i><span>Modo Uni</span></a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenido -->
+    <main class="main-content">
+        <div class="container">
+            <div class="uni-dashboard">
+                <h2 class="daily-message">🎓 Bienvenida al Modo Uni</h2>
+                
+                <!-- Tabs -->
+                <div class="uni-tabs">
+                    <div class="uni-tab active" data-section="tareas">Tareas</div>
+                    <div class="uni-tab" data-section="horario">Horario</div>
+                    <div class="uni-tab" data-section="examenes">Exámenes</div>
+                    <div class="uni-tab" data-section="notas">Notas</div>
+                    <div class="uni-tab" data-section="estadisticas">Estadísticas</div>
+                </div>
+
+                <!-- Secciones -->
+                <div class="uni-content">
+                    <section id="tareas" class="section active">
+                        <button class="add-item-btn"><i class="fa-solid fa-plus"></i> Agregar tarea</button>
+                        <div class="task-item">Entregar proyecto de programación</div>
+                        <div class="task-item">Leer capítulo 5 de historia</div>
+                    </section>
+
+                    <section id="horario" class="section">
+                        <div class="schedule-item">
+                            <div class="schedule-time">08:00 - 10:00</div>
+                            <div class="schedule-subject">Matemáticas</div>
+                            <div class="schedule-location">Aula 201</div>
+                        </div>
+                    </section>
+
+                    <section id="examenes" class="section">
+                        <div class="exam-item">
+                            <strong>Examen de Física</strong>
+                            <div class="exam-countdown">En 5 días</div>
+                        </div>
+                    </section>
+
+                    <section id="notas" class="section text-center">
+                        <input type="number" class="grade-input" placeholder="0-10">
+                        <input type="number" class="grade-input" placeholder="0-10">
+                        <div class="grade-average">Promedio: 9.2</div>
+                    </section>
+
+                    <section id="estadisticas" class="section">
+                        <div class="stats-grid">
+                            <div class="stats-card">
+                                <div class="stats-number">85%</div>
+                                <div class="stats-label">Tareas Completas</div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="stats-number">3</div>
+                                <div class="stats-label">Exámenes Pendientes</div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Botón modo oscuro -->
+    <button class="secret-heart-btn" id="darkModeToggle"><i class="fa-solid fa-moon"></i></button>
+
+    <!-- Hello Kitty -->
+    <div class="hello-kitty"><img src="https://i.imgur.com/UYq9q5y.png" alt="Hello Kitty"></div>
+
+    <!-- Scripts (JS lo paso en la segunda parte) -->
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.all.min.js"></script>
+
+<script>
+/* ============================
+   ⭐ FONDO DE ESTRELLAS
+============================ */
+const canvas = document.getElementById("star-bg");
+const ctx = canvas.getContext("2d");
+let stars = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createStars() {
+    stars = [];
+    for (let i = 0; i < 120; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 1.5,
+            speed: Math.random() * 0.3 + 0.1
+        });
+    }
+}
+createStars();
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--star-color");
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fill();
+        star.y += star.speed;
+        if (star.y > canvas.height) star.y = 0;
+    });
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* ============================
+   🎓 CAMBIO DE PESTAÑAS
+============================ */
+document.querySelectorAll('.uni-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.uni-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.section).classList.add('active');
+    });
+});
+
+/* ============================
+   🌙 MODO OSCURO
+============================ */
+const body = document.body;
+const darkToggle = document.getElementById('darkModeToggle');
+
+darkToggle.addEventListener('click', () => {
+    const isDark = body.getAttribute('data-dark') === 'true';
+    body.setAttribute('data-dark', !isDark);
+    darkToggle.innerHTML = isDark 
+        ? '<i class="fa-solid fa-moon"></i>' 
+        : '<i class="fa-solid fa-sun"></i>';
+});
+
+/* ============================
+   📝 AGREGAR TAREAS
+============================ */
+const addTaskBtn = document.querySelector(".add-item-btn");
+const tareasSection = document.getElementById("tareas");
+
+if (addTaskBtn) {
+    addTaskBtn.addEventListener("click", () => {
+        Swal.fire({
+            title: "Nueva tarea",
+            input: "text",
+            inputPlaceholder: "Escribe tu tarea...",
+            showCancelButton: true,
+            confirmButtonText: "Agregar",
+            cancelButtonText: "Cancelar",
+            inputValidator: value => {
+                if (!value) return "Escribe algo para agregarlo";
+            }
+        }).then(result => {
+            if (result.isConfirmed) {
+                const newTask = document.createElement("div");
+                newTask.className = "task-item";
+                newTask.textContent = result.value;
+                tareasSection.appendChild(newTask);
+            }
+        });
+    });
+}
+
+/* ============================
+   📊 CALCULO DE PROMEDIO
+============================ */
+const gradeInputs = document.querySelectorAll(".grade-input");
+const averageDisplay = document.querySelector(".grade-average");
+
+function updateAverage() {
+    let values = [];
+    gradeInputs.forEach(input => {
+        let val = parseFloat(input.value);
+        if (!isNaN(val)) values.push(val);
+    });
+
+    if (values.length > 0) {
+        let avg = values.reduce((a, b) => a + b, 0) / values.length;
+        averageDisplay.textContent = "Promedio: " + avg.toFixed(1);
+    } else {
+        averageDisplay.textContent = "Promedio: -";
+    }
+}
+gradeInputs.forEach(input => {
+    input.addEventListener("input", updateAverage);
+});
+
+</script>
+
+</body>
+</html>

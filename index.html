@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💜 Pocket Hug – Para Sofi con Amor</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.min.css" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-purple: #9c88ff;
+    --light-purple: #e6e0ff;
+    --soft-pink: #ffb3d9;
+    --golden: #ffd700;
+    --white-soft: #fef7ff;
+    --dark-purple: #6b4ce6;
+    --vintage-border: #e2c9a0;
+    --vintage-shadow: #bfa77a;
+    --star-color: #ffd700;
+    --shooting-star: #ffd700;
+}
+
+/* Themes */
+[data-theme="rose"] { --primary-purple: #ff6b9d; --light-purple: #ffe0ec; --soft-pink: #ffadd6; --golden: #ffcd3c; --white-soft: #fff0f7; --dark-purple: #d1477a;}
+[data-theme="mint"] { --primary-purple: #6bcf7f; --light-purple: #e0f7e4; --soft-pink: #a8e6cf; --golden: #ffd93d; --white-soft: #f0fff4; --dark-purple: #4a9960;}
+[data-theme="sunset"] { --primary-purple: #ff8a65; --light-purple: #ffe4dc; --soft-pink: #ffcc9c; --golden: #ffc107; --white-soft: #fff8f0; --dark-purple: #cc6952;}
+[data-theme="ocean"] { --primary-purple: #4fc3f7; --light-purple: #e3f2fd; --soft-pink: #81d4fa; --golden: #ffeb3b; --white-soft: #f0f8ff; --dark-purple: #0277bd;}
+[data-theme="lavender"] { --primary-purple: #b39ddb; --light-purple: #f3e5f5; --soft-pink: #ce93d8; --golden: #fff176; --white-soft: #faf6ff; --dark-purple: #7b1fa2;}
+[data-theme="sakura"] { --primary-purple: #ff69b4; --light-purple: #fce4ec; --soft-pink: #f8bbd9; --golden: #ffb74d; --white-soft: #fff8e1; --dark-purple: #ad1457;}
+[data-theme="galaxy"] { --primary-purple: #673ab7; --light-purple: #ede7f6; --soft-pink: #ba68c8; --golden: #ffeb3b; --white-soft: #f3e5f5; --dark-purple: #4527a0;}
+
+/* Dark mode */
+[data-dark="true"] { --white-soft: #1a1a2e; --light-purple: #16213e; --star-color: #fff; --shooting-star: #fff;}
+[data-dark="true"] body { background: linear-gradient(135deg, #0f0f23, #16213e);}
+[data-dark="true"] .welcome-card { background: rgba(42, 42, 66, 0.95); color: white; border: 1px solid rgba(156, 136, 255, 0.3);}
+[data-dark="true"] .daily-message { color: var(--primary-purple);}
+[data-dark="true"] .custom-navbar { background: rgba(42, 42, 66, 0.98);}
+[data-dark="true"] .magic-btn { box-shadow: 0 5px 15px rgba(156, 136, 255, 0.3);}
+[data-dark="true"] .card-front { background: linear-gradient(135deg, rgba(156, 136, 255, 0.2), rgba(42, 42, 66, 0.8)); border-color: var(--primary-purple);}
+[data-dark="true"] p, [data-dark="true"] .card-text { color: #e0e0e0 !important;}
+[data-dark="true"] .gallery-memo { background: rgba(42, 42, 66, 0.9); color: #e0e0e0; border-color: var(--primary-purple);}
+
+* { margin: 0; padding: 0; box-sizing: border-box;}
+body { font-family: 'Quicksand', sans-serif; min-height: 100vh; overflow-x: hidden; transition: all 0.3s ease; background: linear-gradient(135deg, #fef7ff, #e6e0ff 80%);}
+
+/* Fondo de estrellas */
+#star-bg {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0;
+    pointer-events: none; background: transparent; opacity: 0.8;
+    transition: opacity 0.4s;
+}
+[data-dark="true"] #star-bg { opacity: 1; }
+
+/* Hello Kitty con imagen PNG */
+.hello-kitty {
+    position: fixed; bottom: 20px; left: 20px; width: 42px; height: 42px;
+    z-index: 1201; cursor: pointer; transition: transform 0.3s ease;
+    animation: bounce 3s ease-in-out infinite; opacity: 0.85;
+}
+.hello-kitty:hover { transform: scale(1.2); opacity: 1;}
+.hello-kitty img { 
+    width: 100%; height: 100%; object-fit: contain; 
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+@keyframes bounce { 0%, 100% { transform: translateY(0);} 50% { transform: translateY(-8px);}}
+@media (max-width: 600px) { .hello-kitty { bottom: 15px; left: 15px; width: 32px; height: 32px;}}
+
+/* Splash Screen */
+.splash-screen { 
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh; 
+    background: linear-gradient(45deg, var(--primary-purple), var(--soft-pink), var(--light-purple)); 
+    display: flex; flex-direction: column; align-items: center; justify-content: center; 
+    z-index: 9999; animation: fadeOut 0.8s ease-in-out 3s forwards;
+}
+.splash-logo { font-size: 4rem; animation: bounce 2s ease-in-out infinite; margin-bottom: 2rem;}
+.splash-title { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: white; text-align: center; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); animation: glow 2s ease-in-out infinite alternate;}
+.splash-subtitle { font-size: 1.2rem; color: var(--white-soft); text-align: center; font-style: italic; animation: slideUp 1s ease-out 0.5s both;}
+@keyframes glow { from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3);} to { text-shadow: 2px 2px 20px rgba(255,255,255,0.8);}}
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: translateY(0);}}
+@keyframes fadeOut { to { opacity: 0; visibility: hidden;}}
+
+/* Navbar corregida para mobile */
+.custom-navbar {
+    position: fixed; z-index: 1100; width: 100vw; top: 0; left: 0; height: 60px;
+    background: rgba(156, 136, 255, 0.97); backdrop-filter: blur(10px);
+    border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;
+}
+
+.custom-navbar .nav { flex-direction: row; width: 100%; justify-content: space-around; align-items: center; margin: 0;}
+.custom-navbar .nav-link, .custom-navbar .dropdown-toggle {
+    color: white !important; font-weight: 500; font-size: 1.1rem;
+    padding: 0.5rem 1rem; text-align: center; display: flex; align-items: center; gap: 0.5rem;
+}
+.custom-navbar .nav-link.active { color: var(--golden) !important;}
+.custom-navbar .dropdown-menu {
+    min-width: 240px; background: rgba(255,255,255,0.98) !important; border-radius: 15px;
+    border: none; box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 0.5rem 0;
+    right: 0 !important; left: auto !important; margin-top: 8px !important; z-index: 2000;
+}
+
+/* Mobile navbar fixes mejorado */
+@media (max-width: 768px) {
+    .custom-navbar {
+        flex-direction: column; width: 65px; height: 100vh; left: 0; top: 0; bottom: 0; right: auto;
+        justify-content: flex-start; align-items: flex-start; padding-top: 0;
+        box-shadow: 4px 0 12px rgba(0,0,0,0.1);
+    }
+    .custom-navbar .nav {
+        flex-direction: column; width: 100%; align-items: flex-start; gap: 5px; margin-top: 60px;
+    }
+    .custom-navbar .nav-link, .custom-navbar .dropdown-toggle {
+        padding: 0.8rem 0.5rem; font-size: 1.3rem; width: 65px; text-align: center; justify-content: center;
+    }
+    .custom-navbar .nav-link span { display: none !important;}
+    .custom-navbar .dropdown-menu {
+        left: 65px !important; right: auto !important; top: 0 !important; margin-top: 0 !important;
+        border-radius: 15px; min-width: 220px; width: 220px; position: absolute !important;
+        max-height: none !important; overflow: visible !important;
+        background: rgba(255,255,255,0.98) !important; backdrop-filter: blur(10px);
+        transform: translateY(-20px);
+    }
+    .main-content { padding-left: 75px; padding-top: 20px;}
+}
+
+.custom-navbar .dropdown-item {
+    color: #444 !important; font-weight: 500; border-radius: 8px; margin: 0 0.5rem;
+    padding: 0.7rem 1rem; transition: background 0.2s;
+}
+.custom-navbar .dropdown-item:hover { background: var(--light-purple) !important; color: var(--primary-purple) !important;}
+.custom-navbar .dropdown-divider { margin: 0.3rem 0;}
+
+/* Main Content */
+.main-content { padding-top: 90px; position: relative; z-index: 2;}
+.welcome-card { 
+    background: rgba(255, 255, 255, 0.95); border-radius: 25px; padding: 3rem;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2); text-align: center;
+    animation: slideIn 1s ease-out 3.5s both; transition: all 0.3s ease;
+}
+.daily-message { 
+    font-family: 'Dancing Script', cursive; font-size: 2rem; 
+    color: var(--dark-purple); margin-bottom: 2rem;
+}
+
+/* Vintage photo */
+.vintage-photo {
+    display: inline-block; background: #fffbe6; border: 5px solid var(--vintage-border);
+    border-radius: 18px; box-shadow: 0 6px 24px 0 var(--vintage-shadow), 0 2px 8px 0 #fff8e1;
+    padding: 8px 8px 16px 8px; position: relative; margin-bottom: 1rem; margin-top: 0.5rem;
+    max-width: 100%; transition: box-shadow 0.3s;
+}
+.vintage-photo:after {
+    content: ''; display: block; position: absolute; left: 50%; bottom: 6px;
+    transform: translateX(-50%); width: 40px; height: 5px; background: #e2c9a0;
+    border-radius: 8px; opacity: 0.4;
+}
+.vintage-img {
+    width: 100%; height: auto; max-width: 280px; max-height: 280px;
+    object-fit: cover; border-radius: 12px; box-shadow: 0 2px 10px #bfa77a55;
+    border: 2px solid #e2c9a0; background: #fff; transition: transform 0.3s;
+    display: block;
+}
+.vintage-img:hover { transform: scale(1.03);}
+
+/* Responsive fixes para vintage photos */
+@media (max-width: 1200px) {
+    .vintage-img { max-width: 220px; max-height: 220px;}
+}
+@media (max-width: 768px) {
+    .vintage-photo { padding: 6px 6px 12px 6px; margin: 0 auto 1rem;}
+    .vintage-img { max-width: 200px; max-height: 200px;}
+    .welcome-card { padding: 1.5rem; margin: 0 0.5rem;}
+}
+@media (max-width: 480px) {
+    .vintage-img { max-width: 160px; max-height: 160px;}
+    .daily-message { font-size: 1.4rem;}
+}
+
+/* Magic card */
+.magic-card { 
+    width: 100%; max-width: 320px; height: 380px; margin: 0 auto 2rem; 
+    perspective: 1000px; cursor: pointer;
+}
+.card-inner { 
+    position: relative; width: 100%; height: 100%; text-align: center;
+    transition: transform 0.8s; transform-style: preserve-3d;
+}
+.magic-card:hover .card-inner { transform: rotateY(180deg);}
+.card-front, .card-back { 
+    position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+    border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.card-front { background: transparent; border: none;}
+.card-back { 
+    background: linear-gradient(135deg, var(--primary-purple), var(--soft-pink)); 
+    color: white; transform: rotateY(180deg); padding: 2rem;
+}
+.motivational-text { font-family: 'Dancing Script', cursive; font-size: 1.4rem; line-height: 1.6;}
+
+/* Action buttons */
+.action-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;}
+.magic-btn { 
+    background: linear-gradient(135deg, var(--primary-purple), var(--soft-pink)); 
+    border: none; color: white; padding: 0.8rem 2rem; border-radius: 50px;
+    font-weight: 600; text-decoration: none; display: inline-flex; align-items: center;
+    gap: 0.5rem; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.magic-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); color: white;}
+
+/* Cards Section - Carousel Style */
+.cards-carousel-container {
+    position: relative; width: 100%; max-width: 100%; overflow: hidden;
+    margin: 2rem 0; padding: 1rem;
+}
+.cards-carousel {
+    display: flex; transition: transform 0.5s ease-in-out; gap: 20px;
+    animation: autoSlide 20s infinite linear;
+}
+.cards-carousel:hover { animation-play-state: paused;}
+.carousel-card {
+    flex: 0 0 280px; height: 350px; border-radius: 25px; padding: 2rem;
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1); backdrop-filter: blur(10px);
+    border: 2px solid transparent; cursor: pointer;
+    transition: all 0.4s ease; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+}
+.carousel-card:hover {
+    transform: translateY(-10px) scale(1.02); box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    border-color: var(--primary-purple);
+}
+.carousel-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+    transform: translateX(-100%); transition: transform 0.6s ease;
+}
+.carousel-card:hover::before { transform: translateX(100%);}
+.card-icon {
+    width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--primary-purple), var(--soft-pink));
+    box-shadow: 0 8px 25px rgba(156,136,255,0.4);
+    font-size: 1.8rem; color: white;
+}
+.card-title {
+    font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--dark-purple);
+    margin-bottom: 1rem; font-weight: 600;
+}
+.card-message {
+    font-size: 1.1rem; line-height: 1.6; color: #555; font-weight: 500;
+}
+.carousel-controls {
+    display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;
+}
+.carousel-btn {
+    width: 50px; height: 50px; border-radius: 50%; border: none;
+    background: linear-gradient(135deg, var(--primary-purple), var(--soft-pink));
+    color: white; font-size: 1.2rem; cursor: pointer;
+    transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.carousel-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3);}
+.shuffle-btn {
+    background: linear-gradient(135deg, var(--golden), #ff8a65) !important;
+    margin-left: 0.5rem;
+}
+@keyframes autoSlide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+@media (max-width: 768px) {
+    .carousel-card { flex: 0 0 250px; height: 320px; padding: 1.5rem;}
+    .card-title { font-size: 1.6rem;}
+    .card-message { font-size: 1rem;}
+    .card-icon { width: 60px; height: 60px; font-size: 1.5rem;}
+}
+
+/* Gallery - con botón de eliminar */
+.gallery-item {
+    background: #fffbe6; border-radius: 20px; 
+    box-shadow: 0 6px 24px rgba(191,167,122,0.2), 0 2px 8px rgba(255,248,225,0.8);
+    padding: 15px; margin-bottom: 2rem; display: flex; flex-direction: column;
+    align-items: center; transition: all 0.3s ease; border: 2px solid var(--vintage-border);
+    position: relative; min-height: auto;
+}
+.gallery-item:hover {
+    box-shadow: 0 10px 35px rgba(191,167,122,0.3), 0 4px 12px rgba(255,248,225,0.9);
+    transform: translateY(-2px);
+}
+.gallery-item .vintage-photo {
+    margin: 0 0 15px 0; width: 100%; display: flex; justify-content: center;
+}
+.gallery-item .vintage-img {
+    max-width: 200px; max-height: 200px; width: 100%;
+}
+.gallery-memo {
+    background: rgba(255,255,255,0.95); color: #444; border-radius: 12px;
+    font-size: 1rem; padding: 12px 16px; margin: 0 0 10px 0; width: 100%;
+    min-height: auto; font-family: 'Quicksand',sans-serif; text-align: center;
+    box-shadow: 0 2px 8px rgba(191,167,122,0.15); word-break: break-word;
+    font-weight: 500; border: 1px solid rgba(226,201,160,0.5);
+}
+.gallery-date {
+    font-size: 0.95rem; color: #8d7753; margin-bottom: 0; font-weight: 600; 
+    letter-spacing: 0.02em; text-align: center;
+}
+.gallery-edit-btn, .gallery-delete-btn {
+    border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.2s; position: absolute; z-index: 2; 
+    opacity: 0.8; display: flex; align-items: center; justify-content: center;
+}
+.gallery-edit-btn {
+    background: var(--soft-pink); color: var(--dark-purple); top: 12px; right: 12px;
+}
+.gallery-edit-btn:hover { background: var(--primary-purple); color: #fff; opacity: 1; transform: scale(1.1);}
+
+.gallery-delete-btn {
+    background: #ff4757; color: white; top: 12px; right: 58px;
+}
+.gallery-delete-btn:hover { background: #ff3742; opacity: 1; transform: scale(1.1);}
+
+/* Gallery responsive */
+@media (max-width: 768px) {
+    .gallery-item { padding: 12px; margin-bottom: 1.5rem;}
+    .gallery-item .vintage-img { max-width: 150px; max-height: 150px;}
+    .gallery-memo { font-size: 0.95rem; padding: 10px 12px;}
+    .gallery-date { font-size: 0.9rem;}
+    .gallery-delete-btn { right: 52px;}
+}
+
+.file-input-btn { position: relative; overflow: hidden; display: inline-block;}
+.file-input-btn input[type=file] { position: absolute; left: -9999px;}
+
+/* Cards section */
+[data-dark="true"] .card .card-title,
+[data-dark="true"] .card .card-text {
+    color: #fff !important; text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+[data-dark="true"] .card {
+    background: linear-gradient(135deg, #2a2a42 80%, var(--primary-purple) 100%) !important;
+    border: 1px solid var(--primary-purple) !important;
+}
+[data-dark="true"] .carousel-card {
+    background: linear-gradient(135deg, rgba(42, 42, 66, 0.95), rgba(42, 42, 66, 0.85)) !important;
+    border-color: var(--primary-purple);
+}
+[data-dark="true"] .card-message { color: #e0e0e0 !important;}
+
+/* Theme selector */
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;}
+.theme-card { 
+    padding: 15px; border-radius: 15px; cursor: pointer; transition: all 0.3s ease;
+    text-align: center; border: 2px solid transparent;
+}
+.theme-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.2);}
+.theme-card.active { border-color: var(--primary-purple);}
+
+/* Animations */
+@keyframes slideIn { from { opacity: 0; transform: translateY(50px);} to { opacity: 1; transform: translateY(0);}}
+.section { display: none;}
+.section.active { display: block; animation: fadeInSection 0.5s ease-in-out;}
+@keyframes fadeInSection { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);}}
+
+/* Secret heart button */
+.secret-heart-btn {
+    position: fixed; bottom: 20px; right: 20px; z-index: 1202;
+    background: rgba(255, 192, 203, 0.15); border: none; border-radius: 50%;
+    width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+    box-shadow: none; cursor: pointer; opacity: 0.4; transition: all 0.2s;
+}
+.secret-heart-btn:hover { opacity: 0.9; box-shadow: 0 2px 8px rgba(255, 192, 203, 0.3); transform: scale(1.1);}
+.secret-heart-btn i { color: #ff69b4; font-size: 1rem;}
+
+/* Dark mode switch */
+.switch-darkmode {
+    display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 1rem;
+}
+.switch-darkmode input[type="checkbox"] {
+    width: 36px; height: 20px; appearance: none; background: #ccc; outline: none;
+    border-radius: 20px; position: relative; transition: background 0.3s; cursor: pointer;
+}
+.switch-darkmode input[type="checkbox"]:checked { background: #6b4ce6;}
+.switch-darkmode input[type="checkbox"]::before {
+    content: ''; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+    top: 1px; left: 1px; background: #fff; transition: 0.3s;
+}
+.switch-darkmode input[type="checkbox"]:checked::before { left: 17px;}
+
+/* SweetAlert2 responsive styling CORREGIDO DEFINITIVAMENTE */
+.swal2-popup {
+    border-radius: 25px !important; font-family: 'Quicksand',sans-serif !important;
+    padding: 2em !important; box-shadow: 0 20px 60px rgba(0,0,0,0.15) !important;
+    max-width: 90vw !important; width: 420px !important; margin: auto !important;
+}
+.swal2-title {
+    font-family: 'Dancing Script', cursive !important; font-size: 2.2rem !important;
+    margin-bottom: 1.5rem !important; text-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+.swal2-html-container { font-size: 1.1rem !important; line-height: 1.5 !important;}
+.swal2-confirm, .swal2-cancel {
+    border-radius: 25px !important; font-weight: 600 !important; padding: 12px 24px !important;
+    font-size: 1rem !important; transition: all 0.3s ease !important;
+}
+.swal2-confirm { background: linear-gradient(135deg, var(--primary-purple), var(--soft-pink)) !important;}
+.swal2-confirm:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 20px rgba(0,0,0,0.2) !important;}
+
+/* Mobile responsive fixes CORREGIDOS DEFINITIVAMENTE */
+@media (max-width: 768px) {
+    .swal2-popup { 
+        width: calc(100vw - 40px) !important; max-width: calc(100vw - 40px) !important; 
+        left: 20px !important; right: 20px !important; margin: 0 !important;
+        font-size: 0.85rem !important; padding: 1.2rem !important;
+        position: fixed !important; top: 50% !important; bottom: auto !important;
+        transform: translateY(-50%) !important; max-height: 85vh !important;
+        overflow-y: auto !important; z-index: 10001 !important;
+    }
+    .swal2-container {
+        padding: 20px !important; z-index: 10000 !important;
+    }
+    .swal2-title { 
+        font-size: 1.4rem !important; margin-bottom: 0.8rem !important; 
+        line-height: 1.3 !important;
+    }
+    .swal2-html-container { 
+        font-size: 0.9rem !important; max-height: 50vh !important; 
+        overflow-y: auto !important; margin-bottom: 1rem !important;
+    }
+    .swal2-textarea, .swal2-input { 
+        font-size: 0.85rem !important; width: 100% !important; 
+        margin: 0.4rem 0 !important; padding: 10px !important;
+        border: 2px solid var(--light-purple) !important;
+        border-radius: 8px !important; box-sizing: border-box !important;
+        min-height: 40px !important;
+    }
+    .swal2-textarea {
+        min-height: 70px !important; resize: vertical !important;
+    }
+    .swal2-input[type="date"] {
+        padding: 8px 10px !important; font-size: 0.85rem !important;
+    }
+    .swal2-actions {
+        margin-top: 1rem !important; justify-content: center !important;
+        gap: 10px !important; flex-wrap: wrap !important;
+    }
+    .swal2-confirm, .swal2-cancel {
+        font-size: 0.9rem !important; padding: 10px 20px !important;
+        margin: 0 !important; min-width: 100px !important;
+    }
+}
+
+/* Móviles extra pequeños */
+@media (max-width: 480px) {
+    .swal2-popup {
+        width: calc(100vw - 20px) !important; left: 10px !important; right: 10px !important;
+        padding: 1rem !important; font-size: 0.8rem !important;
+    }
+    .swal2-title { font-size: 1.2rem !important;}
+    .swal2-html-container { font-size: 0.85rem !important;}
+    .swal2-textarea, .swal2-input { font-size: 0.8rem !important; padding: 8px !important;}
+    .swal2-confirm, .swal2-cancel { font-size: 0.85rem !important; padding: 8px 16px !important;}
+}
+
+/* Toast notifications CORREGIDAS DEFINITIVAMENTE */
+.swal2-toast {
+    position: fixed !important; z-index: 10000 !important;
+    width: auto !important; max-width: 350px !important;
+    border-radius: 15px !important; margin: 0 !important;
+}
+
+/* Desktop toasts */
+@media (min-width: 769px) {
+    .swal2-toast {
+        top: 80px !important; right: 20px !important; left: auto !important;
+        transform: none !important;
+    }
+}
+
+/* Mobile toasts */
+@media (max-width: 768px) {
+    .swal2-toast {
+        top: 20px !important; left: 50% !important; right: auto !important; 
+        width: calc(100vw - 40px) !important; max-width: calc(100vw - 40px) !important;
+        transform: translateX(-50%) !important; font-size: 0.9rem !important;
+        padding: 12px 16px !important;
+    }
+    .swal2-toast .swal2-title { font-size: 1.1rem !important;}
+}
+
+/* Theme-based SweetAlert backgrounds */
+.swal2-popup { background: linear-gradient(135deg, #fffbe6, var(--light-purple) 80%) !important;}
+[data-theme="rose"] .swal2-popup { background: linear-gradient(135deg, #ffe0ec, #ffb3d9 50%) !important;}
+[data-theme="mint"] .swal2-popup { background: linear-gradient(135deg, #e0f7e4, #a8e6cf 50%) !important;}
+[data-theme="sunset"] .swal2-popup { background: linear-gradient(135deg, #ffe4dc, #ffcc9c 50%) !important;}
+[data-theme="ocean"] .swal2-popup { background: linear-gradient(135deg, #e3f2fd, #81d4fa 50%) !important;}
+[data-theme="lavender"] .swal2-popup { background: linear-gradient(135deg, #f3e5f5, #ce93d8 50%) !important;}
+[data-theme="sakura"] .swal2-popup { background: linear-gradient(135deg, #fce4ec, #f8bbd9 50%) !important;}
+[data-theme="galaxy"] .swal2-popup { background: linear-gradient(135deg, #ede7f6, #ba68c8 50%) !important;}
+[data-dark="true"] .swal2-popup { 
+    background: linear-gradient(135deg, #1a1a2e, #2a2a42 80%) !important; color: #e0e0e0 !important;
+}
+[data-dark="true"] .swal2-title { color: var(--primary-purple) !important;}
+
+/* Responsive improvements */
+@media (max-width: 600px) {
+    .magic-card { height: 320px;}
+    .action-buttons { flex-direction: column; align-items: center;}
+    .secret-heart-btn { bottom: 15px; right: 15px;}
+}
+
+/* Loading spinner para imágenes */
+.image-loading {
+    display: inline-block; width: 40px; height: 40px;
+    border: 3px solid var(--light-purple); border-radius: 50%;
+    border-top-color: var(--primary-purple); animation: spin 1s ease-in-out infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); }}
+
+/* Mejoras para reducir uso de localStorage */
+.compress-warning {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    border: 1px solid #d1ecf1; color: #0c5460; padding: 12px;
+    border-radius: 10px; margin: 1rem 0; font-size: 0.9rem;
+    display: flex; align-items: center; gap: 8px;
+}
+.compress-warning i { color: #856404; font-size: 1.1rem;}
+</style>
+</head>
+<body>
+    <!-- Fondo de estrellas animadas -->
+    <canvas id="star-bg"></canvas>
+    
+    <!-- Hello Kitty con imagen PNG -->
+    <div class="hello-kitty" onclick="showKittyMessage()" title="Hello Kitty te anima">
+        <img src="assets/img/hello-kitty.png" alt="Hello Kitty" onerror="handleImageError(this)">
+    </div>
+    
+    <!-- Botón secreto de carta -->
+    <button class="secret-heart-btn" onclick="showSecretLetterModal()" title="Carta secreta">
+        <i class="fas fa-heart"></i>
+    </button>
+    
+    <!-- Splash Screen -->
+    <div class="splash-screen">
+        <div class="splash-logo">🌟💜✨</div>
+        <h1 class="splash-title">Pocket Hug</h1>
+        <p class="splash-subtitle">Tu rincón mágico para los días buenos… y no tan buenos.</p>
+    </div>
+    
+    <!-- Navbar -->
+    <nav class="custom-navbar">
+        <ul class="nav">
+            <a class="nav-link" href="#" onclick="showSection('home');setActiveMenu(this);" title="Inicio">
+                    <i class="fas fa-home"></i><span> Inicio</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showSection('cards');setActiveMenu(this);" title="Tarjetas">
+                    <i class="fas fa-magic"></i><span> Tarjetas</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showSection('uni');setActiveMenu(this);" title="Modo Uni">
+                    <i class="fas fa-graduation-cap"></i><span> Modo Uni</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showSection('confianza');setActiveMenu(this);" title="Confianza">
+                    <i class="fas fa-star"></i><span> Confianza</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showSection('refugio');setActiveMenu(this);" title="Refugio">
+                    <i class="fas fa-cloud"></i><span> Refugio</span>
+                </a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Más">
+                    <i class="fas fa-ellipsis-h"></i><span> Más</span>
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="moreDropdown">
+                    <li><a class="dropdown-item" href="#" onclick="showSection('gallery');setActiveMenu(this, true);">📸 Galería</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <div class="dropdown-item switch-darkmode" style="cursor: default;">
+                            <span><i class="fas fa-moon"></i> Modo Oscuro</span>
+                            <input type="checkbox" id="darkModeSwitch" onchange="toggleDarkModeSwitch()" />
+                            <span id="darkModeStatus" style="font-size:0.95em;">OFF</span>
+                        </div>
+                    </li>
+                    <li><a class="dropdown-item" href="#" onclick="showThemeSelector();">🎨 Temas</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Home Section -->
+        <div id="home" class="section active">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="welcome-card">
+                            <h2 class="daily-message" id="dailyMessage">✨ Hola Sofía 💜, este espacio es tuyo ✨</h2>
+                            <div class="magic-card" onclick="flipCard()">
+                                <div class="card-inner" id="cardInner">
+                                    <div class="card-front">
+                                        <span class="vintage-photo">
+                                            <img src="assets/img/IMG7.jpg" alt="Foto de Sofía" class="vintage-img" id="mainCardImage" onerror="handleImageError(this)">
+                                        </span>
+                                    </div>
+                                    <div class="card-back">
+                                        <p class="motivational-text" id="motivationalText">
+                                            "Eres más fuerte de lo que crees, más valiente de lo que sientes y más amada de lo que imaginas. 💜✨"
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="action-buttons">
+                                <a href="#" class="magic-btn" onclick="showSection('gallery')">
+                                    <i class="fas fa-images"></i> Ver Galería
+                                </a>
+                                <a href="#" class="magic-btn" onclick="showSection('cards')">
+                                    <i class="fas fa-magic"></i> Tarjetas Mágicas
+                                </a>
+                                <a href="#" class="magic-btn" onclick="addCustomImage()">
+                                    <i class="fas fa-plus"></i> Agregar Foto
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cards Section -->
+        <div id="cards" class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="welcome-card">
+                            <h2 class="daily-message">💫 Mi Cofre de Confianza 💫</h2>
+                            <p>Tarjetas mágicas con mensajes especiales para ti</p>
+                            
+                            <!-- Carousel Container -->
+                            <div class="cards-carousel-container">
+                                <div class="cards-carousel" id="cardsCarousel"></div>
+                            </div>
+                            
+                            <!-- Controls -->
+                            <div class="carousel-controls">
+                                <button class="carousel-btn" onclick="previousCard()" title="Anterior">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="carousel-btn" onclick="nextCard()" title="Siguiente">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                <button class="carousel-btn shuffle-btn" onclick="shuffleCards()" title="Mezclar">
+                                    <i class="fas fa-random"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modo Uni Section -->
+        <div id="uni" class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="welcome-card">
+                            <h2 class="daily-message">🎓 Modo Uni</h2>
+                            <p>¡Aquí puedes organizar tus tareas, metas y motivarte para la universidad! (¡Personaliza esta sección a tu gusto!)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Confianza Section -->
+        <div id="confianza" class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="welcome-card">
+                            <h2 class="daily-message">🌟 Confianza</h2>
+                            <p>Recuerda siempre confiar en ti misma. Aquí puedes escribir tus logros, tus pensamientos positivos y recordatorios de lo increíble que eres.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Refugio Section -->
+        <div id="refugio" class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="welcome-card">
+                            <h2 class="daily-message">☁️ Refugio</h2>
+                            <p>Este es tu espacio seguro para relajarte, respirar y recordar que todo estará bien.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Galería Section -->
+        <div id="gallery" class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="welcome-card">
+                            <h2 class="daily-message">📸 Galería de Memorias Especiales 📸</h2>
+                            <div class="text-center mb-4">
+                                <div class="file-input-btn">
+                                    <input type="file" id="fileInput" accept="image/*" multiple onchange="handleFileSelect(event)">
+                                    <button class="magic-btn" onclick="document.getElementById('fileInput').click()">
+                                        <i class="fas fa-plus"></i> Agregar Nuevas Fotos
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row" id="galleryContainer"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.all.min.js"></script>
+
+<script>
+// --- Fondo de estrellas optimizado ---
+function randomBetween(a, b) { return a + Math.random() * (b - a); }
+
+function drawStars() {
+    const canvas = document.getElementById('star-bg');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w = window.innerWidth, h = window.innerHeight;
+    canvas.width = w; canvas.height = h;
+    ctx.clearRect(0, 0, w, h);
+    
+    const starCount = Math.floor(w * h / 2500);
+    for (let i = 0; i < starCount; i++) {
+        let x = Math.random() * w;
+        let y = Math.random() * h;
+        let r = randomBetween(1, 2.8);
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, 2 * Math.PI, false);
+        
+        let starColor = getComputedStyle(document.documentElement).getPropertyValue('--star-color').trim() || "#ffd700";
+        ctx.fillStyle = starColor;
+        ctx.globalAlpha = randomBetween(0.6, 0.9);
+        ctx.shadowColor = starColor;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+    }
+}
+
+let shootingStar = null;
+function animateShootingStar() {
+    const canvas = document.getElementById('star-bg');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w = window.innerWidth, h = window.innerHeight;
+    
+    if (!shootingStar) {
+        shootingStar = {
+            x: randomBetween(-0.3 * w, 0.3 * w),
+            y: randomBetween(0.1 * h, 0.4 * h),
+            vx: randomBetween(2, 4),
+            vy: randomBetween(0.8, 1.8),
+            len: randomBetween(100, 150),
+            alpha: 1
+        };
+    }
+    
+    ctx.save();
+    ctx.globalAlpha = shootingStar.alpha;
+    let shootingColor = getComputedStyle(document.documentElement).getPropertyValue('--shooting-star').trim() || "#ffd700";
+    ctx.strokeStyle = shootingColor;
+    ctx.lineWidth = 3;
+    ctx.shadowColor = shootingColor;
+    ctx.shadowBlur = 15;
+    ctx.beginPath();
+    ctx.moveTo(shootingStar.x, shootingStar.y);
+    ctx.lineTo(shootingStar.x - shootingStar.len, shootingStar.y - shootingStar.len * 0.15);
+    ctx.stroke();
+    ctx.restore();
+    
+    shootingStar.x += shootingStar.vx;
+    shootingStar.y += shootingStar.vy;
+    shootingStar.alpha -= 0.005;
+    
+    if (shootingStar.x > w + 100 || shootingStar.alpha <= 0) shootingStar = null;
+}
+
+function animateStars() {
+    drawStars();
+    if (Math.random() < 0.0008) shootingStar = null;
+    if (shootingStar || Math.random() < 0.0015) animateShootingStar();
+    setTimeout(animateStars, 60);
+}
+
+window.addEventListener('resize', drawStars);
+setTimeout(() => animateStars(), 500);
+
+// --- Sistema de datos MEJORADO con gestión de LocalStorage ---
+function getStorageSize() {
+    let total = 0;
+    for (let key in localStorage) {
+        if (localStorage.hasOwnProperty(key)) {
+            total += localStorage[key].length;
+        }
+    }
+    return total;
+}
+
+function compressImage(file, quality = 0.7, maxWidth = 800, maxHeight = 600) {
+    return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        
+        img.onload = function() {
+            // Calcular dimensiones manteniendo aspecto
+            let { width, height } = img;
+            if (width > height) {
+                if (width > maxWidth) {
+                    height = (height * maxWidth) / width;
+                    width = maxWidth;
+                }
+            } else {
+                if (height > maxHeight) {
+                    width = (width * maxHeight) / height;
+                    height = maxHeight;
+                }
+            }
+            
+            canvas.width = width;
+            canvas.height = height;
+            
+            // Dibujar imagen redimensionada
+            ctx.drawImage(img, 0, 0, width, height);
+            
+            // Convertir a base64 comprimido
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve(compressedDataUrl);
+        };
+        
+        img.src = URL.createObjectURL(file);
+    });
+}
+
+function safeLocalStorageSet(key, value) {
+    try {
+        const stringValue = JSON.stringify(value);
+        const estimatedSize = stringValue.length;
+        const currentSize = getStorageSize();
+        const maxSize = 5 * 1024 * 1024; // 5MB aproximado
+        
+        if (currentSize + estimatedSize > maxSize) {
+            throw new Error('QUOTA_EXCEEDED');
+        }
+        
+        localStorage.setItem(key, stringValue);
+        return true;
+    } catch (error) {
+        if (error.name === 'QuotaExceededError' || error.message === 'QUOTA_EXCEEDED') {
+            return false;
+        }
+        throw error;
+    }
+}
+
+let appData = {
+    customImages: JSON.parse(localStorage.getItem('sofi_custom_images') || '[]'),
+    selectedTheme: localStorage.getItem('sofi_theme') || 'default',
+    darkMode: localStorage.getItem('sofi_dark_mode') === 'true',
+    galleryImages: [
+        'assets/img/IMG.jpg', 'assets/img/IMG1.jpg', 'assets/img/IMG2.jpg', 'assets/img/IMG3.jpg',
+        'assets/img/IMG4.jpg', 'assets/img/IMG5.jpg', 'assets/img/IMG6.jpg', 'assets/img/IMG7.jpg',
+        'assets/img/IMG8.jpg', 'assets/img/IMG9.jpg', 'assets/img/IMG10.jpg', 'assets/img/IMG11.jpg',
+        'assets/img/IMG12.jpg', 'assets/img/IMG13.jpg', 'assets/img/IMG14.jpg', 'assets/img/IMG15.jpg',
+        'assets/img/IMG16.jpg', 'assets/img/IMG17.jpg', 'assets/img/IMG18.jpg', 'assets/img/IMG19.jpg',
+        'assets/img/IMG20.jpg', 'assets/img/IMG21.jpg', 'assets/img/IMG22.jpg', 'assets/img/IMG23.jpg',
+        'assets/img/IMG24.jpg', 'assets/img/IMG25.jpg', 'assets/img/IMG26.jpg', 'assets/img/IMG27.jpg',
+        'assets/img/IMG28.jpg', 'assets/img/IMG29.jpg', 'assets/img/IMG30.jpg', 'assets/img/IMG31.jpg',
+        'assets/img/IMG32.jpg', 'assets/img/IMG33.jpg', 'assets/img/IMG34.jpg', 'assets/img/IMG35.jpg',
+        'assets/img/IMG36.jpg', 'assets/img/IMG37.jpg', 'assets/img/IMG38.jpg', 'assets/img/IMG39.jpg',
+        'assets/img/IMG40.jpg', 'assets/img/IMG41.jpg', 'assets/img/IMG42.jpg', 'assets/img/IMG43.jpg',
+        'assets/img/IMG44.jpg', 'assets/img/IMG45.jpg', 'assets/img/IMG46.jpg', 'assets/img/IMG47.jpg',
+        'assets/img/IMG48.jpg', 'assets/img/IMG49.jpg', 'assets/img/IMG50.jpg', 'assets/img/IMG51.jpg',
+        'assets/img/IMG52.jpg'
+    ],
+    galleryMemos: JSON.parse(localStorage.getItem('sofi_gallery_memos') || '{}')
+};
+
+// Funciones de guardado mejoradas
+function saveCustomImages() {
+    const success = safeLocalStorageSet('sofi_custom_images', appData.customImages);
+    if (!success) {
+        showStorageWarning();
+        return false;
+    }
+    return true;
+}
+
+function saveGalleryMemos() {
+    const success = safeLocalStorageSet('sofi_gallery_memos', appData.galleryMemos);
+    if (!success) {
+        showStorageWarning();
+        return false;
+    }
+    return true;
+}
+
+function showStorageWarning() {
+    Swal.fire({
+        title: '⚠️ Espacio Lleno',
+        html: `<div class="compress-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>No hay suficiente espacio. La imagen se comprimió pero no se pudo guardar. 
+                Considera eliminar algunas fotos antiguas.</span>
+               </div>`,
+        icon: 'warning',
+        confirmButtonText: 'Entendido',
+        timer: 5000
+    });
+}
+
+function deleteCustomImage(imageSrc) {
+    const index = appData.customImages.indexOf(imageSrc);
+    if (index > -1) {
+        appData.customImages.splice(index, 1);
+        saveCustomImages();
+        
+        if (appData.galleryMemos[imageSrc]) {
+            delete appData.galleryMemos[imageSrc];
+            saveGalleryMemos();
+        }
+    }
+}
+
+// Datos de frases y mensajes
+const motivationalPhrases = [
+    "Eres más fuerte de lo que crees, más valiente de lo que sientes y más amada de lo que imaginas. 💜✨",
+    "Cada día es una nueva oportunidad para brillar como la estrella que eres. ⭐💜",
+    "Tu sonrisa puede cambiar el mundo, no dejes que el mundo cambie tu sonrisa. 😊✨",
+    "Eres única, especial y perfectamente imperfecta. Así como eres, eres suficiente. 💖",
+    "Todos los días eres más sabia, más fuerte y más hermosa. ¡Confía en ti! 🌟",
+    "Tu corazón es tu superpoder. Úsalo para amarte a ti misma primero. 💜👑",
+    "No hay nadie en el mundo exactamente como tú. Eso es tu superpoder secreto. ✨🦄",
+    "Cada pequeño paso que das te acerca más a tus sueños. ¡Sigue adelante! 🚀💜"
+];
+
+const dailyMessages = [
+    "✨ Hola Sofía 💜, este espacio es tuyo ✨",
+    "🌟 Hoy es un gran día para brillar, Sofía 💫", 
+    "💜 Buenos días, hermosa. El mundo es mejor contigo 💜",
+    "🌸 Que tengas un día lleno de magia y sonrisas 🌸",
+    "✨ Recuerda: eres increíble tal como eres ✨",
+    "💫 Hoy es perfecto para ser feliz, Sofi 💫"
+];
+
+const themes = {
+    'default': { name: '💜 Morado Original', colors: 'Morado y Rosa', preview: '#9c88ff' },
+    'rose': { name: '🌹 Rosa Vibrante', colors: 'Rosa y Coral', preview: '#ff6b9d' },
+    'mint': { name: '🌿 Menta Fresca', colors: 'Verde Menta', preview: '#6bcf7f' },
+    'sunset': { name: '🌅 Atardecer', colors: 'Naranja Suave', preview: '#ff8a65' },
+    'ocean': { name: '🌊 Océano', colors: 'Azul Celeste', preview: '#4fc3f7' },
+    'lavender': { name: '🪻 Lavanda', colors: 'Púrpura Suave', preview: '#b39ddb' },
+    'sakura': { name: '🌸 Sakura', colors: 'Rosa Cherry', preview: '#ff69b4' },
+    'galaxy': { name: '🌌 Galaxy', colors: 'Púrpura Profundo', preview: '#673ab7' }
+};
+
+// Inicialización
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(() => initializeApp(), 100);
+});
+
+function initializeApp() {
+    if (appData.selectedTheme !== 'default') {
+        document.documentElement.setAttribute('data-theme', appData.selectedTheme);
+        updateBodyBackground();
+    }
+    if (appData.darkMode) {
+        document.documentElement.setAttribute('data-dark', 'true');
+        updateBodyBackground();
+    }
+    document.getElementById('darkModeSwitch').checked = !!appData.darkMode;
+    document.getElementById('darkModeStatus').textContent = appData.darkMode ? "ON" : "OFF";
+    updateDailyMessage();
+    updateMotivationalPhrase();
+    updateMainImage();
+}
+
+function updateBodyBackground() {
+    const themeBg = {
+        'default': 'linear-gradient(135deg, #fef7ff, #e6e0ff 80%)',
+        'rose': 'linear-gradient(135deg, #fff0f7, #ffe0ec 80%)',
+        'mint': 'linear-gradient(135deg, #f0fff4, #e0f7e4 80%)',
+        'sunset': 'linear-gradient(135deg, #fff8f0, #ffe4dc 80%)',
+        'ocean': 'linear-gradient(135deg, #f0f8ff, #e3f2fd 80%)',
+        'lavender': 'linear-gradient(135deg, #faf6ff, #f3e5f5 80%)',
+        'sakura': 'linear-gradient(135deg, #fff8e1, #fce4ec 80%)',
+        'galaxy': 'linear-gradient(135deg, #f3e5f5, #ede7f6 80%)'
+    };
+    const darkBg = 'linear-gradient(135deg, #0f0f23, #16213e 80%)';
+    const isDark = document.documentElement.getAttribute('data-dark') === 'true';
+    document.body.style.background = isDark ? darkBg : (themeBg[appData.selectedTheme] || themeBg['default']);
+}
+
+function updateMainImage(force = false) {
+    const imageElement = document.getElementById('mainCardImage');
+    if (!imageElement) return;
+    
+    const allImages = [...appData.galleryImages, ...appData.customImages];
+    if (allImages.length === 0) return;
+    
+    let today = new Date().toISOString().slice(0,10);
+    let saved = JSON.parse(localStorage.getItem('sofi_daily') || '{}');
+    
+    if (!force && saved.date === today && saved.image) {
+        imageElement.src = saved.image;
+    } else {
+        const randomImage = allImages[Math.floor(Math.random() * allImages.length)];
+        imageElement.src = randomImage;
+        saved.image = randomImage;
+        saved.date = today;
+        localStorage.setItem('sofi_daily', JSON.stringify(saved));
+    }
+}
+
+function updateMotivationalPhrase(force = false) {
+    const phraseElement = document.getElementById('motivationalText');
+    if (!phraseElement) return;
+    
+    let today = new Date().toISOString().slice(0,10);
+    let saved = JSON.parse(localStorage.getItem('sofi_daily') || '{}');
+    
+    if (!force && saved.date === today && saved.phrase) {
+        phraseElement.textContent = saved.phrase;
+    } else {
+        const randomPhrase = motivationalPhrases[Math.floor(Math.random() * motivationalPhrases.length)];
+        phraseElement.textContent = randomPhrase;
+        saved.phrase = randomPhrase;
+        saved.date = today;
+        localStorage.setItem('sofi_daily', JSON.stringify(saved));
+    }
+}
+
+function changeTheme(themeName) {
+    document.documentElement.setAttribute('data-theme', themeName);
+    appData.selectedTheme = themeName;
+    localStorage.setItem('sofi_theme', themeName);
+    updateBodyBackground();
+    
+    Swal.fire({
+        title: '🎨 Tema Cambiado',
+        html: `<div style="font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--primary-purple);margin:1rem 0;">
+               ${themes[themeName].name}<br>
+               <small style="font-size:1rem;opacity:0.8;">${themes[themeName].colors}</small>
+               </div>`,
+        icon: 'success',
+        timer: 2500,
+        showConfirmButton: false,
+        position: 'top-end',
+        toast: true
+    });
+}
+
+function showThemeSelector() {
+    const themeOptions = Object.entries(themes).map(([key, theme]) => 
+        `<div class="theme-card ${key === appData.selectedTheme ? 'active' : ''}" 
+              onclick="changeTheme('${key}')" 
+              style="background: linear-gradient(135deg, ${theme.preview}22, ${theme.preview}11); 
+                     border-color: ${key === appData.selectedTheme ? theme.preview : 'transparent'};">
+            <div style="width: 35px; height: 35px; background: ${theme.preview}; border-radius: 50%; 
+                        margin: 0 auto 12px; box-shadow: 0 4px 12px ${theme.preview}33;"></div>
+            <h6 style="margin-bottom:5px;">${theme.name}</h6>
+            <small style="color: #666; font-size:0.85rem;">${theme.colors}</small>
+        </div>`
+    ).join('');
+    
+    Swal.fire({
+        title: '🎨 Elige tu Tema Favorito',
+        html: `<div class="theme-grid">${themeOptions}</div>`,
+        showConfirmButton: false,
+        showCloseButton: true,
+        width: '650px',
+        customClass: { popup: 'theme-selector-popup' }
+    });
+}
+
+function toggleDarkModeSwitch() {
+    appData.darkMode = document.getElementById('darkModeSwitch').checked;
+    localStorage.setItem('sofi_dark_mode', appData.darkMode);
+    document.documentElement.setAttribute('data-dark', appData.darkMode);
+    document.getElementById('darkModeStatus').textContent = appData.darkMode ? "ON" : "OFF";
+    updateBodyBackground();
+    
+    Swal.fire({
+        title: appData.darkMode ? '🌙 Modo Oscuro' : '☀️ Modo Claro',
+        html: `<div style="font-family:'Dancing Script',cursive;font-size:1.3rem;">
+               ${appData.darkMode ? 'Perfecto para relajarte en la noche 🌟' : 'Brillante como tu sonrisa ✨'}</div>`,
+        icon: 'success',
+        timer: 2000,
+        showConfirmButton: false,
+        position: 'top-end',
+        toast: true
+    });
+}
+
+// Manejo de archivos MEJORADO
+async function handleFileSelect(event) {
+    const files = Array.from(event.target.files);
+    if (files.length === 0) return;
+    
+    // Mostrar indicador de carga
+    Swal.fire({
+        title: '📸 Procesando fotos...',
+        html: '<div class="image-loading"></div><p>Comprimiendo y guardando imágenes</p>',
+        allowOutsideClick: false,
+        showConfirmButton: false,
+        didOpen: () => {
+            Swal.showLoading();
+        }
+    });
+    
+    let processedCount = 0;
+    let failedCount = 0;
+    
+    for (const file of files) {
+        if (file && file.type.startsWith('image/')) {
+            try {
+                // Comprimir imagen
+                const compressedImage = await compressImage(file, 0.8, 800, 600);
+                
+                // Intentar agregar
+                appData.customImages.push(compressedImage);
+                const saved = saveCustomImages();
+                
+                if (saved) {
+                    processedCount++;
+                } else {
+                    // Si no se puede guardar, quitar de la lista
+                    appData.customImages.pop();
+                    failedCount++;
+                }
+            } catch (error) {
+                console.error('Error procesando imagen:', error);
+                failedCount++;
+            }
+        }
+    }
+    
+    // Cerrar loading y mostrar resultado
+    Swal.close();
+    
+    setTimeout(() => {
+        loadGallery();
+        
+        if (processedCount > 0) {
+            Swal.fire({
+                title: '📸 ¡Fotos Procesadas!',
+                html: `<div style="font-family:'Dancing Script',cursive;font-size:1.2rem;">
+                       Se ${processedCount === 1 ? 'agregó' : 'agregaron'} ${processedCount} foto${processedCount > 1 ? 's' : ''} ✨
+                       ${failedCount > 0 ? `<br><small style="color: #ff6b6b;">${failedCount} imagen${failedCount > 1 ? 'es' : ''} no se pudo${failedCount > 1 ? 'ieron' : ''} guardar por falta de espacio</small>` : ''}</div>`,
+                icon: processedCount === files.length ? 'success' : 'warning',
+                confirmButtonText: '¡Genial!',
+                timer: 4000
+            });
+        } else {
+            showStorageWarning();
+        }
+    }, 300);
+}
+
+function addCustomImage() {
+    document.getElementById('fileInput').click();
+}
+
+function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+    const targetSection = document.getElementById(sectionId);
+    if (targetSection) targetSection.classList.add('active');
+    
+    if (sectionId === 'gallery') setTimeout(loadGallery, 100);
+    else if (sectionId === 'cards') setTimeout(() => { loadCards(); startAutoCarousel(); }, 100);
+}
+
+function setActiveMenu(el, isDropdown) {
+    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+    if (!isDropdown) el.classList.add('active');
+}
+
+function flipCard() {
+    const cardInner = document.getElementById('cardInner');
+    if (!cardInner) return;
+    const currentTransform = cardInner.style.transform;
+    cardInner.style.transform = currentTransform === 'rotateY(180deg)' ? 'rotateY(0deg)' : 'rotateY(180deg)';
+}
+
+function updateDailyMessage() {
+    const messageElement = document.getElementById('dailyMessage');
+    if (!messageElement) return;
+    const today = new Date().getDay();
+    messageElement.textContent = dailyMessages[today % dailyMessages.length];
+}
+
+function loadGallery() {
+    const galleryContainer = document.getElementById('galleryContainer');
+    if (!galleryContainer) return;
+    
+    galleryContainer.innerHTML = '';
+    const allImages = [...appData.galleryImages, ...appData.customImages];
+    
+    if (allImages.length === 0) {
+        galleryContainer.innerHTML = `
+            <div class="col-12 text-center" style="padding: 3rem;">
+                <i class="fas fa-images" style="font-size: 4rem; color: var(--primary-purple); opacity: 0.5;"></i>
+                <p class="mt-3" style="font-size: 1.1rem;">No hay fotos aún. ¡Agrega algunas memorias especiales!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    allImages.forEach((imageSrc, index) => {
+        const memoData = appData.galleryMemos[imageSrc] || {};
+        const imageDiv = document.createElement('div');
+        imageDiv.className = 'col-md-6 col-lg-4 mb-3';
+        
+        const isCustomImage = appData.customImages.includes(imageSrc);
+        const deleteButton = isCustomImage ? 
+            `<button class="gallery-delete-btn" onclick="event.stopPropagation();confirmDeleteImage('${encodeURIComponent(imageSrc)}', ${index})" title="Eliminar">
+                <i class="fas fa-trash"></i>
+            </button>` : '';
+        
+        imageDiv.innerHTML = `
+            <div class="gallery-item" onclick="showImageMemoModal('${encodeURIComponent(imageSrc)}', ${index})">
+                ${deleteButton}
+                <button class="gallery-edit-btn" onclick="event.stopPropagation();showImageMemoModal('${encodeURIComponent(imageSrc)}', ${index}, true)" title="Editar">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <div class="vintage-photo">
+                    <img src="${imageSrc}" alt="Memoria ${index + 1}" class="vintage-img" onerror="handleImageError(this)">
+                </div>
+                <div class="gallery-memo">${memoData.memo || '<span style="color:#bbb;font-style:italic;">Toca para agregar una nota especial...</span>'}</div>
+                ${memoData.date ? `<div class="gallery-date">📅 ${formatDate(memoData.date)}</div>` : ''}
+            </div>
+        `;
+        
+        galleryContainer.appendChild(imageDiv);
+    });
+}
+
+function confirmDeleteImage(imageSrcEnc, index) {
+    const imageSrc = decodeURIComponent(imageSrcEnc);
+    
+    Swal.fire({
+        title: '🗑️ ¿Eliminar foto?',
+        html: `<div style="text-align:center; margin-bottom: 1rem;">
+                <div class="vintage-photo" style="margin: 0 auto;">
+                    <img src="${imageSrc}" alt="Foto a eliminar" class="vintage-img" 
+                         style="max-width: 150px; max-height: 150px;">
+                </div>
+                <p style="margin-top: 1rem;">Esta acción no se puede deshacer.</p>
+               </div>`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: '🗑️ Sí, eliminar',
+        cancelButtonText: '❌ Cancelar',
+        confirmButtonColor: '#ff4757',
+        preConfirm: () => {
+            deleteCustomImage(imageSrc);
+            setTimeout(loadGallery, 200);
+            Swal.fire({
+                title: '✅ Foto eliminada',
+                text: 'La foto ha sido eliminada correctamente.',
+                icon: 'success',
+                timer: 2000,
+                showConfirmButton: false
+            });
+        }
+    });
+}
+
+function formatDate(dateStr) {
+    if (!dateStr) return '';
+    const date = new Date(dateStr + 'T00:00:00');
+    return date.toLocaleDateString('es-ES', { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+    });
+}
+
+function showImageMemoModal(imageSrcEnc, index, focusEdit = false) {
+    const imageSrc = decodeURIComponent(imageSrcEnc);
+    const memoData = appData.galleryMemos[imageSrc] || {};
+    
+    Swal.fire({
+        title: '📝 Memoria Especial',
+        html: `
+            <div style="text-align:center; margin-bottom: 1.5rem;">
+                <div class="vintage-photo" style="margin: 0 auto;">
+                    <img src="${imageSrc}" alt="Memoria" class="vintage-img" 
+                         style="max-width: 250px; max-height: 250px;">
+                </div>
+            </div>
+            <div style="text-align: left;">
+                <label style="font-weight: 600; margin-bottom: 0.5rem; display: block;">💭 Tu nota especial:</label>
+                <textarea id="memoInput" class="swal2-textarea" 
+                         style="min-height: 80px; font-size: 1rem; border-radius: 10px; 
+                                border: 2px solid var(--light-purple); resize: vertical;" 
+                         placeholder="Escribe aquí tus pensamientos sobre esta memoria...">${memoData.memo || ''}</textarea>
+                <label style="font-weight: 600; margin: 1rem 0 0.5rem 0; display: block;">📅 Fecha especial (opcional):</label>
+                <input type="date" id="memoDate" class="swal2-input" 
+                       style="border-radius: 10px; border: 2px solid var(--light-purple);" 
+                       value="${memoData.date || ''}">
+            </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: '💾 Guardar',
+        cancelButtonText: '❌ Cancelar',
+        width: '500px',
+        didOpen: () => {
+            if (focusEdit) setTimeout(() => document.getElementById('memoInput').focus(), 200);
+        },
+        preConfirm: () => {
+            const memo = document.getElementById('memoInput').value.trim();
+            const date = document.getElementById('memoDate').value;
+            appData.galleryMemos[imageSrc] = { memo, date };
+            const saved = saveGalleryMemos();
+            if (saved) {
+                setTimeout(loadGallery, 200);
+            }
+        }
+    });
+}
+
+// --- CAROUSEL DE TARJETAS MEJORADO ---
+const cardMessages = [
+    { title: "Tu Fuerza Interior", message: "Eres más fuerte de lo que imaginas 💪✨", icon: "fas fa-heart", color: "#ff6b9d" },
+    { title: "Brilla Siempre", message: "Tu luz ilumina el mundo 🌟💜", icon: "fas fa-star", color: "#9c88ff" },
+    { title: "Amor Propio", message: "Ámate como te amo yo 💕", icon: "fas fa-heart-circle-plus", color: "#6bcf7f" },
+    { title: "Sueños Grandes", message: "Tus sueños se harán realidad 🌙✨", icon: "fas fa-moon", color: "#4fc3f7" },
+    { title: "Día Perfecto", message: "Hoy es tu día para brillar ☀️", icon: "fas fa-sun", color: "#ff8a65" },
+    { title: "Eres Única", message: "No hay nadie como tú en el mundo 🦄", icon: "fas fa-gem", color: "#b39ddb" },
+    { title: "Confianza", message: "Confía en ti misma siempre 🌸", icon: "fas fa-crown", color: "#ff69b4" },
+    { title: "Valentía", message: "Eres más valiente de lo que crees 🦋", icon: "fas fa-dove", color: "#673ab7" },
+    { title: "Esperanza", message: "Mañana será un día mejor ☀️", icon: "fas fa-seedling", color: "#4ecdc4" },
+    { title: "Gratitud", message: "Eres una bendición en mi vida 🙏", icon: "fas fa-hands-holding-heart", color: "#fd79a8" }
+];
+
+let currentCardIndex = 0;
+let carouselInterval;
+
+function loadCards() {
+    const cardsContainer = document.getElementById('cardsCarousel');
+    if (!cardsContainer) return;
+    
+    // Duplicar las tarjetas para efecto infinito
+    const doubledCards = [...cardMessages, ...cardMessages];
+    
+    cardsContainer.innerHTML = '';
+    doubledCards.forEach((card, index) => {
+        const cardDiv = document.createElement('div');
+        cardDiv.className = 'carousel-card';
+        cardDiv.innerHTML = `
+            <div class="card-icon">
+                <i class="${card.icon}"></i>
+            </div>
+            <h5 class="card-title">${card.title}</h5>
+            <p class="card-message">${card.message}</p>
+        `;
+        
+        // Aplicar colores dinámicos
+        const iconEl = cardDiv.querySelector('.card-icon');
+        iconEl.style.background = `linear-gradient(135deg, ${card.color}, ${card.color}88)`;
+        iconEl.style.boxShadow = `0 8px 25px ${card.color}44`;
+        
+        cardDiv.addEventListener('click', () => {
+            showCardDetail(card);
+        });
+        
+        cardsContainer.appendChild(cardDiv);
+    });
+}
+
+function showCardDetail(card) {
+    Swal.fire({
+        title: `✨ ${card.title} ✨`,
+        html: `
+            <div style="text-align: center; margin: 2rem 0;">
+                <div style="width: 100px; height: 100px; background: linear-gradient(135deg, ${card.color}, ${card.color}88); 
+                     border-radius: 50%; margin: 0 auto 2rem; display: flex; align-items: center; 
+                     justify-content: center; box-shadow: 0 15px 35px ${card.color}44;">
+                    <i class="${card.icon}" style="color: white; font-size: 2.5rem;"></i>
+                </div>
+                <div style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; 
+                     line-height: 1.6; color: var(--dark-purple); margin-bottom: 1.5rem;">
+                    ${card.message}
+                </div>
+                <p style="font-style: italic; color: #666; font-size: 1rem;">
+                    Esta carta fue creada especialmente para recordarte lo increíble que eres 💜
+                </p>
+            </div>
+        `,
+        confirmButtonText: '💜 Gracias',
+        width: '500px',
+        showClass: {
+            popup: 'animate__animated animate__heartBeat'
+        }
+    });
+}
+
+let carouselCurrentIndex = 0;
+function nextCard() {
+    const carousel = document.getElementById('cardsCarousel');
+    if (!carousel) return;
+    
+    carouselCurrentIndex++;
+    const cardWidth = 300; // 280px + 20px gap
+    carousel.style.transform = `translateX(-${carouselCurrentIndex * cardWidth}px)`;
+    carousel.style.transition = 'transform 0.5s ease-in-out';
+    
+    // Reset cuando llegue al final
+    if (carouselCurrentIndex >= cardMessages.length) {
+        setTimeout(() => {
+            carousel.style.transition = 'none';
+            carouselCurrentIndex = 0;
+            carousel.style.transform = 'translateX(0px)';
+        }, 500);
+    }
+}
+
+function previousCard() {
+    const carousel = document.getElementById('cardsCarousel');
+    if (!carousel) return;
+    
+    if (carouselCurrentIndex <= 0) {
+        carousel.style.transition = 'none';
+        carouselCurrentIndex = cardMessages.length;
+        carousel.style.transform = `translateX(-${carouselCurrentIndex * 300}px)`;
+        setTimeout(() => {
+            carousel.style.transition = 'transform 0.5s ease-in-out';
+            carouselCurrentIndex--;
+            carousel.style.transform = `translateX(-${carouselCurrentIndex * 300}px)`;
+        }, 50);
+    } else {
+        carouselCurrentIndex--;
+        carousel.style.transform = `translateX(-${carouselCurrentIndex * 300}px)`;
+    }
+}
+
+function shuffleCards() {
+    // Mezclar el array de tarjetas
+    for (let i = cardMessages.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cardMessages[i], cardMessages[j]] = [cardMessages[j], cardMessages[i]];
+    }
+    
+    // Recargar las tarjetas
+    loadCards();
+    carouselCurrentIndex = 0;
+    
+    Swal.fire({
+        title: '🎲 ¡Tarjetas Mezcladas!',
+        text: 'Descubre nuevos mensajes en orden aleatorio',
+        icon: 'success',
+        timer: 2000,
+        showConfirmButton: false,
+        position: 'top-end',
+        toast: true
+    });
+}
+
+function startAutoCarousel() {
+    stopAutoCarousel(); // Limpiar intervalo anterior
+    carouselInterval = setInterval(() => {
+        const carousel = document.getElementById('cardsCarousel');
+        if (carousel && !carousel.matches(':hover')) {
+            nextCard();
+        }
+    }, 4000);
+}
+
+function stopAutoCarousel() {
+    if (carouselInterval) {
+        clearInterval(carouselInterval);
+        carouselInterval = null;
+    }
+}
+
+// Pausar auto-scroll cuando el usuario interactúa
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(() => {
+        const carousel = document.getElementById('cardsCarousel');
+        if (carousel) {
+            carousel.addEventListener('mouseenter', stopAutoCarousel);
+            carousel.addEventListener('mouseleave', startAutoCarousel);
+        }
+    }, 1000);
+});
+
+function showSecretLetterModal() {
+    const isDark = document.documentElement.getAttribute('data-dark') === 'true';
+    
+    Swal.fire({
+        title: '💌 Carta Secreta',
+        html: `
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <i class="fas fa-lock" style="font-size: 2rem; color: var(--primary-purple); margin-bottom: 1rem;"></i>
+                <p style="margin-bottom: 1rem;">Esta carta contiene un mensaje muy especial. Ingresa la contraseña correcta...</p>
+            </div>
+            <input type="password" id="secretPass" class="swal2-input" 
+                   placeholder="Solo TÚ lo sabes" 
+                   style="font-family:'Quicksand',sans-serif; text-align: center; font-size: 1.1rem;
+                          border-radius: 10px; border: 2px solid var(--primary-purple);">
+        `,
+        confirmButtonText: '🔓 Abrir Carta',
+        showCancelButton: true,
+        cancelButtonText: '❌ Cancelar',
+        confirmButtonColor: '#ff69b4',
+        width: '450px',
+        preConfirm: () => {
+            const pass = Swal.getPopup().querySelector('#secretPass').value;
+            if (pass !== "2808") {
+                Swal.showValidationMessage('❌ Contraseña incorrecta. Pista: 🎂');
+                return false;
+            }
+            return true;
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            let hiddenMsg = isDark
+                ? `<div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255,215,0,0.1); 
+                           border-radius: 15px; border: 1px solid #ffd700;">
+                    <h4 style="color: #ffd700; font-family: 'Dancing Script', cursive; margin-bottom: 1rem;">
+                        🌙 Mensaje Nocturno Especial
+                    </h4>
+                    <p style="color: #e0e0e0; font-style: italic; line-height: 1.6;">
+                        "Incluso en la noche más oscura, tu luz brilla en mi corazón. 
+                        Eres mi estrella favorita en este universo infinito."
+                    </p>
+                    <small style="color: #aaa; font-size: 0.9rem;">
+                        (Solo visible en modo oscuro ✨)
+                    </small>
+                </div>`
+                : '';
+                
+            Swal.fire({
+                title: '💌 Para Mi Mejor Amiga',
+                html: `
+                    <div style="text-align: left; font-family: 'Dancing Script', cursive; 
+                         font-size: 1.3rem; line-height: 1.7; color: var(--dark-purple);">
+                        
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-purple), var(--soft-pink)); 
+                                 border-radius: 50%; margin: 0 auto; display: flex; align-items: center; 
+                                 justify-content: center; box-shadow: 0 8px 25px rgba(156,136,255,0.3);">
+                                <i class="fas fa-heart" style="color: white; font-size: 2rem;"></i>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Querida Sofía,</strong></p>
+                        
+                        <p>Si estás leyendo esto, significa que encontraste mi pequeño secreto. Esta aplicación no es solo código y diseño... está hecha con todo el cariño que siento por nuestra amistad.</p>
+                        
+                        <p>Cada línea de código lleva un pedacito de mis buenos deseos para ti. Cada color, cada animación, cada pequeño detalle fue pensado para hacerte sonreír en esos días cuando más lo necesites.</p>
+                        
+                        <p>La distancia no puede separar corazones que están verdaderamente conectados. Aunque estemos lejos, siempre tendrás este rincón digital donde yo estaré presente, recordándote lo increíble que eres.</p>
+                        
+                        <p>¡Feliz cumpleaños, mi querida amiga! Que este nuevo año de vida esté lleno de aventuras, risas, sueños cumplidos y toda la felicidad que te mereces.</p>
+                        
+                        <p style="text-align: center; margin-top: 2rem; font-size: 1.4rem;">
+                            <em>Con todo mi amor y los mejores deseos,<br>
+                            Tu mejor amigo 💜✨</em>
+                        </p>
+                        
+                        ${hiddenMsg}
+                    </div>
+                `,
+                confirmButtonText: '💜 Guardar en mi corazón',
+                width: '600px',
+                padding: '2.5rem',
+                showClass: {
+                    popup: 'animate__animated animate__heartBeat'
+                }
+            });
+        }
+    });
+}
+
+function showKittyMessage() {
+    const messages = [
+        "¡Hola Sofía! 🌸 Hello Kitty está aquí para recordarte lo especial que eres ✨",
+        "¡Miau! 😊 Recuerda sonreír hoy, tu sonrisa es pura magia 🌟",
+        "Hello Kitty dice: ¡Eres la mejor persona del mundo! 💕🎀",
+        "¡Día perfecto para ser feliz, Sofi! 🌈 Eres increíble tal como eres 💜",
+        "Hello Kitty te manda un abrazo gigante lleno de amor 🤗💕",
+        "¡Miau miau! 🐾 Que tengas un día tan dulce como tú 🍯✨",
+        "Hello Kitty susurra: Eres más fuerte de lo que crees 💪🌸"
+    ];
+    
+    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+    
+    Swal.fire({
+        title: '🌸 Hello Kitty 🌸',
+        html: `
+            <div style="text-align: center;">
+                <div style="font-family:'Dancing Script',cursive; font-size:1.3rem; 
+                     line-height: 1.6; margin: 1.5rem 0; color: var(--dark-purple);">
+                    ${randomMessage}
+                </div>
+                <div style="margin: 1.5rem 0;">
+                    <img src="assets/img/hello-kitty.png" alt="Hello Kitty" 
+                         style="width: 90px; height: 90px; object-fit: contain;" 
+                         onerror="this.style.display='none'">
+                </div>
+                <div style="margin-top: 1rem;">
+                    <small style="color: var(--primary-purple); font-style: italic;">
+                        ¡Hello Kitty siempre está aquí para ti! 🌸💕
+                    </small>
+                </div>
+            </div>
+        `,
+        showConfirmButton: false,
+        timer: 4500,
+        width: '420px',
+        showClass: {
+            popup: 'animate__animated animate__bounceIn'
+        },
+        hideClass: {
+            popup: 'animate__animated animate__fadeOut'
+        }
+    });
+}
+
+function handleImageError(img) {
+    // Para Hello Kitty, usa una imagen por defecto o oculta
+    if (img.alt === 'Hello Kitty') {
+        img.style.display = 'none';
+        return;
+    }
+    
+    // Para otras imágenes, usa placeholder
+    img.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmMGYwZjAiLz48dGV4dCB4PSIxMDAiIHk9IjEwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iMC4zZW0iPkltYWdlbiBubyBkaXNwb25pYmxlIPCfk7Y8L3RleHQ+PC9zdmc+';
+}
+
+// Verificación diaria automática
+setInterval(() => {
+    const saved = JSON.parse(localStorage.getItem('sofi_daily') || '{}');
+    const today = new Date().toISOString().slice(0,10);
+    if (saved.date !== today) {
+        updateMainImage(true);
+        updateMotivationalPhrase(true);
+    }
+}, 3600000); // Cada hora
+
+// Limpiar intervalos al cambiar de sección
+document.addEventListener('visibilitychange', function() {
+    if (document.hidden) {
+        stopAutoCarousel();
+    } else {
+        const activeSection = document.querySelector('.section.active');
+        if (activeSection && activeSection.id === 'cards') {
+            startAutoCarousel();
+        }
+    }
+});
+</script>
+</body>
+</html>
